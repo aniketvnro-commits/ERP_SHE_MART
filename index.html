@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHE-MART Integrated Digital System — UI Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#1E4B3A;
+    --forest-dk:#12332A;
+    --offwhite:#F6F3EC;
+    --white:#FFFFFF;
+    --terracotta:#BE5B33;
+    --mustard:#D3A03D;
+    --teal:#2C7873;
+    --sky:#6D91B0;
+    --ink:#23281F;
+    --ink-soft:#5C6259;
+    --line:#DFD8C7;
+    --line-dk:#2C5546;
+    --red:#B5473A;
+    --green:#3E7A52;
+    --radius:10px;
+    --shadow:0 1px 2px rgba(24,32,24,.06),0 1px 12px rgba(24,32,24,.04);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    font-family:'IBM Plex Sans',sans-serif;
+    background:var(--offwhite);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  button{font-family:inherit;cursor:pointer;}
+  ::selection{background:var(--mustard);color:var(--forest-dk);}
+
+  /* ---------- LOGIN ---------- */
+  #login-screen{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(211,160,61,.10), transparent 40%),
+      radial-gradient(circle at 85% 85%, rgba(44,120,115,.12), transparent 45%),
+      var(--forest-dk);
+  }
+  .login-card{
+    width:420px;background:var(--white);border-radius:14px;padding:40px 38px 32px;
+    box-shadow:0 20px 60px rgba(0,0,0,.35);
+  }
+  .login-logo{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+  .login-logo .mark{width:34px;height:34px;border-radius:8px;background:var(--forest);
+    display:flex;align-items:center;justify-content:center;color:var(--mustard);font-family:'Fraunces',serif;font-weight:600;font-size:17px;}
+  .login-logo span{font-family:'Fraunces',serif;font-size:19px;color:var(--forest);}
+  .login-sub{color:var(--ink-soft);font-size:12.5px;margin:0 0 26px;letter-spacing:.02em;}
+  .stitch{height:1px;background-image:linear-gradient(to right, var(--line) 55%, transparent 45%);
+    background-size:8px 1px;background-repeat:repeat-x;margin:18px 0;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:11.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;}
+  .field input,.field select{
+    width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:7px;font-size:14px;
+    background:var(--offwhite);color:var(--ink);font-family:inherit;
+  }
+  .field input:focus,.field select:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal);}
+  .role-pick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+  .role-pick button{
+    padding:10px 6px;border:1px solid var(--line);background:var(--offwhite);border-radius:7px;
+    font-size:12px;font-weight:600;color:var(--ink-soft);text-align:center;
+  }
+  .role-pick button.active{background:var(--forest);border-color:var(--forest);color:var(--white);}
+  .btn-primary{
+    width:100%;padding:12px;background:var(--forest);color:var(--white);border:none;border-radius:7px;
+    font-weight:600;font-size:14px;margin-top:6px;
+  }
+  .btn-primary:hover{background:var(--forest-dk);}
+  .env-tag{display:inline-block;margin-top:18px;font-size:10.5px;color:var(--ink-soft);
+    border:1px solid var(--line);padding:3px 8px;border-radius:20px;}
+
+  /* ---------- APP SHELL ---------- */
+  #app{display:none;height:100vh;overflow:hidden;}
+  .shell{display:flex;height:100vh;}
+  .sidebar{
+    width:230px;flex:none;background:var(--forest-dk);color:#DCE8E0;display:flex;flex-direction:column;
+    padding:20px 0 16px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;padding:0 20px 18px;border-bottom:1px solid rgba(255,255,255,.08);}
+  .brand .mark{width:30px;height:30px;border-radius:7px;background:var(--mustard);color:var(--forest-dk);
+    display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:600;font-size:15px;}
+  .brand-txt{line-height:1.15;}
+  .brand-txt strong{display:block;font-family:'Fraunces',serif;font-size:14.5px;color:#fff;}
+  .brand-txt small{font-size:10px;color:#93A79A;letter-spacing:.03em;}
+  .nav-scope{padding:14px 20px 6px;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#7E9788;}
+  nav.mainnav{padding:0 10px;flex:1;}
+  .nav-item{
+    display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:8px;margin-bottom:2px;
+    color:#C6D6CC;font-size:13.5px;font-weight:500;border:none;background:transparent;width:100%;text-align:left;
+  }
+  .nav-item svg{flex:none;opacity:.85;}
+  .nav-item:hover{background:rgba(255,255,255,.06);color:#fff;}
+  .nav-item.active{background:var(--mustard);color:var(--forest-dk);font-weight:600;}
+  .nav-item.active svg{opacity:1;}
+  .nav-item .id-tag{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:9.5px;opacity:.55;}
+  .nav-item.active .id-tag{opacity:.6;}
+  .sidebar-foot{padding:12px 20px 0;border-top:1px solid rgba(255,255,255,.08);margin-top:8px;}
+  .principle{font-size:10.5px;line-height:1.5;color:#8FA79A;padding-top:10px;}
+  .principle b{color:#CBB169;}
+
+  .main{flex:1;display:flex;flex-direction:column;min-width:0;}
+  .topbar{
+    height:60px;flex:none;background:var(--white);border-bottom:1px solid var(--line);
+    display:flex;align-items:center;padding:0 24px;gap:16px;
+  }
+  .crumb{font-size:12px;color:var(--ink-soft);}
+  .crumb b{color:var(--ink);font-weight:600;}
+  .screen-id{font-family:'IBM Plex Mono',monospace;font-size:10px;background:var(--offwhite);
+    border:1px solid var(--line);padding:2px 7px;border-radius:20px;color:var(--ink-soft);}
+  .topbar .spacer{flex:1;}
+  .pill{display:flex;align-items:center;gap:6px;font-size:12px;padding:6px 11px;border-radius:20px;border:1px solid var(--line);color:var(--ink-soft);}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);}
+  .dot.warn{background:var(--mustard);}
+  .dot.err{background:var(--red);}
+  .icon-btn{position:relative;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--white);display:flex;align-items:center;justify-content:center;}
+  .icon-btn:hover{background:var(--offwhite);}
+  .badge-count{position:absolute;top:-5px;right:-5px;background:var(--terracotta);color:#fff;font-size:9.5px;
+    min-width:15px;height:15px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;padding:0 3px;}
+  .user-chip{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:20px;border:1px solid var(--line);}
+  .avatar{width:26px;height:26px;border-radius:50%;background:var(--forest);color:#fff;font-size:11px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;}
+  .user-chip .who{line-height:1.15;}
+  .user-chip .who b{display:block;font-size:11.5px;}
+  .user-chip .who span{font-size:9.5px;color:var(--ink-soft);}
+
+  .content{flex:1;overflow-y:auto;padding:26px 28px 60px;}
+  .page-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+  .page-head h1{font-size:24px;margin:0 0 2px;color:var(--forest-dk);}
+  .page-head .sub{font-size:12.5px;color:var(--ink-soft);}
+  .btn{padding:9px 16px;border-radius:7px;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--white);color:var(--ink);}
+  .btn:hover{background:var(--offwhite);}
+  .btn.primary{background:var(--forest);border-color:var(--forest);color:#fff;}
+  .btn.primary:hover{background:var(--forest-dk);}
+  .btn.terracotta{background:var(--terracotta);border-color:var(--terracotta);color:#fff;}
+  .btn.sm{padding:6px 11px;font-size:12px;}
+
+  /* dropdown */
+  .dropdown{position:relative;}
+  .dropdown-panel{
+    position:absolute;top:42px;right:0;width:320px;background:#fff;border:1px solid var(--line);
+    border-radius:10px;box-shadow:var(--shadow);z-index:40;display:none;overflow:hidden;
+  }
+  .dropdown-panel.open{display:block;}
+  .dropdown-head{padding:12px 14px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600;display:flex;justify-content:space-between;}
+  .notif-item{padding:11px 14px;border-bottom:1px solid var(--line);font-size:12px;display:flex;gap:9px;}
+  .notif-item:last-child{border-bottom:none;}
+  .notif-dot{width:7px;height:7px;border-radius:50%;margin-top:4px;flex:none;}
+  .notif-item .t{color:var(--ink-soft);font-size:10.5px;margin-top:2px;}
+
+  /* KPI cards */
+  .kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:22px;}
+  .kpi-row.n4{grid-template-columns:repeat(4,1fr);}
+  .kpi-row.n6{grid-template-columns:repeat(6,1fr);}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;}
+  .kpi .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);font-weight:600;margin-bottom:8px;}
+  .kpi .val{font-family:'IBM Plex Mono',monospace;font-size:21px;font-weight:600;color:var(--forest-dk);}
+  .kpi .delta{font-size:11px;margin-top:5px;color:var(--green);}
+  .kpi .delta.down{color:var(--terracotta);}
+  .kpi.alert .val{color:var(--terracotta);}
+  .kpi.gold .val{color:#9C7A20;}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:18px;}
+  .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .card-head h3{margin:0;font-size:15px;color:var(--forest-dk);}
+  .card-head .sub{font-size:11px;color:var(--ink-soft);}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);
+    padding:8px 10px;border-bottom:1px solid var(--line);font-weight:600;background:var(--offwhite);}
+  td{padding:10px 10px;border-bottom:1px solid var(--line);color:var(--ink);}
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:#FBFAF6;}
+  .num{font-family:'IBM Plex Mono',monospace;text-align:right;}
+
+  .tag{display:inline-block;font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:20px;}
+  .tag.green{background:#E4F0E6;color:var(--green);}
+  .tag.amber{background:#FBF0DC;color:#9C7A20;}
+  .tag.red{background:#F7E4E0;color:var(--red);}
+  .tag.blue{background:#E3EBF1;color:var(--sky);}
+  .tag.grey{background:#EDEAE1;color:var(--ink-soft);}
+  .tag.teal{background:#E1EFEE;color:var(--teal);}
+
+  .flowline{display:flex;align-items:center;gap:0;margin:6px 0 22px;flex-wrap:wrap;}
+  .flow-step{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-soft);}
+  .flow-step .fdot{width:9px;height:9px;border-radius:50%;background:var(--mustard);flex:none;}
+  .flow-step b{color:var(--forest-dk);font-weight:600;}
+  .flow-arm{width:34px;height:1px;background-image:linear-gradient(to right, var(--line) 55%, transparent 45%);
+    background-size:6px 1px;background-repeat:repeat-x;margin:0 10px;}
+
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;}
+  .tab{padding:9px 14px;font-size:12.5px;font-weight:600;color:var(--ink-soft);border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;}
+  .tab.active{color:var(--forest-dk);border-bottom-color:var(--mustard);}
+
+  .filter-bar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center;}
+  .filter-bar input,.filter-bar select{
+    padding:8px 11px;border:1px solid var(--line);border-radius:7px;font-size:12.5px;background:#fff;color:var(--ink);font-family:inherit;
+  }
+  .filter-bar input[type=search]{flex:1;min-width:180px;}
+
+  /* POS */
+  .pos-grid{display:grid;grid-template-columns:1.2fr 1fr .9fr;gap:16px;align-items:start;}
+  .sku-card{border:1px solid var(--line);border-radius:9px;padding:11px;background:#fff;cursor:pointer;transition:.12s;}
+  .sku-card:hover{border-color:var(--teal);box-shadow:0 2px 8px rgba(44,120,115,.12);}
+  .sku-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .sku-card .nm{font-weight:600;font-size:12.5px;margin-bottom:3px;}
+  .sku-card .meta{font-size:10.5px;color:var(--ink-soft);margin-bottom:6px;}
+  .sku-card .pr{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--forest-dk);font-weight:600;}
+  .cart-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px;}
+  .cart-row .ci{flex:1;}
+  .cart-row .ci b{display:block;font-size:12.5px;}
+  .cart-row .ci small{color:var(--ink-soft);font-size:10.5px;}
+  .qtybox{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;}
+  .qtybox button{width:22px;height:22px;border:none;background:none;font-size:14px;color:var(--forest);}
+  .qtybox span{width:24px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;}
+  .cart-row .lt{width:64px;text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:600;}
+  .rm{background:none;border:none;color:var(--terracotta);font-size:15px;padding:0 2px;}
+  .sum-line{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;}
+  .sum-line.total{font-weight:700;font-size:16px;border-top:1px solid var(--line);margin-top:6px;padding-top:12px;}
+  .payment-methods{display:flex;gap:8px;margin:12px 0;}
+  .paymethod{flex:1;padding:12px 6px;border:1.5px solid var(--line);border-radius:8px;text-align:center;font-size:12px;font-weight:600;color:var(--ink-soft);background:#fff;}
+  .paymethod.active{border-color:var(--teal);color:var(--teal);background:#F0F7F6;}
+
+  .invoice-box{border:1px dashed var(--line);border-radius:10px;padding:20px;background:#FCFBF7;}
+  .invoice-box .ihead{text-align:center;margin-bottom:14px;}
+  .invoice-box .ihead .num{font-family:'IBM Plex Mono',monospace;color:var(--ink-soft);font-size:11px;}
+
+  .empty{text-align:center;padding:40px 10px;color:var(--ink-soft);font-size:13px;}
+  .empty svg{margin-bottom:10px;opacity:.4;}
+
+  .seller-card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff;margin-bottom:10px;
+    display:flex;align-items:center;gap:14px;}
+  .seller-card input[type=checkbox]{width:16px;height:16px;accent-color:var(--teal);}
+  .seller-card .sinfo{flex:1;}
+  .seller-card .sinfo .sn{font-weight:600;font-size:13.5px;}
+  .seller-card .sinfo .sm{font-size:11px;color:var(--ink-soft);margin-top:2px;}
+  .seller-card .stats{display:flex;gap:22px;}
+  .seller-card .stats div{text-align:right;}
+  .seller-card .stats .l{font-size:9.5px;text-transform:uppercase;color:var(--ink-soft);letter-spacing:.03em;}
+  .seller-card .stats .v{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;}
+
+  .modal-bg{position:fixed;inset:0;background:rgba(18,51,42,.45);display:none;align-items:center;justify-content:center;z-index:100;}
+  .modal-bg.open{display:flex;}
+  .modal{width:460px;background:#fff;border-radius:12px;padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.3);}
+  .modal h3{margin:0 0 4px;font-size:17px;color:var(--forest-dk);}
+  .modal .msub{font-size:12px;color:var(--ink-soft);margin-bottom:16px;}
+  .modal-foot{display:flex;gap:10px;margin-top:18px;justify-content:flex-end;}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--forest-dk);color:#fff;
+    padding:12px 20px;border-radius:8px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:200;
+    display:flex;align-items:center;gap:9px;opacity:0;pointer-events:none;transition:.25s;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(-6px);}
+
+  ::-webkit-scrollbar{width:9px;height:9px;}
+  ::-webkit-scrollbar-thumb{background:#D8D1BF;border-radius:5px;}
+  .stitch-h{height:1px;background-image:linear-gradient(to right, var(--line) 55%, transparent 45%);background-size:8px 1px;background-repeat:repeat-x;margin:20px 0;}
+
+  @media(max-width:1100px){
+    .kpi-row,.kpi-row.n4,.kpi-row.n6{grid-template-columns:repeat(3,1fr);}
+    .pos-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN (G-01) ============ -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="mark">SM</div>
+      <span>SHE-MART</span>
+    </div>
+    <p class="login-sub">Integrated Digital System · DAY-NRLM · G-01 Login &amp; Access</p>
+    <div class="stitch"></div>
+    <div class="field">
+      <label>User ID</label>
+      <input id="loginUser" value="aniket.verma" />
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" value="••••••••••" />
+    </div>
+    <div class="field">
+      <label>Sign in as</label>
+      <div class="role-pick" id="rolePick">
+        <button data-role="mart" class="active">SHE-MART</button>
+        <button data-role="state">State / SRLM</button>
+        <button data-role="national">National / NRLM</button>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="doLogin()">Sign In</button>
+    <div style="text-align:center;"><span class="env-tag">● UAT ENVIRONMENT · v2.0</span></div>
+  </div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="app">
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="mark">SM</div>
+        <div class="brand-txt"><strong>SHE-MART</strong><small>DAY-NRLM Digital Platform</small></div>
+      </div>
+      <div class="nav-scope" id="navScope">SHE-MART WORKSPACE</div>
+      <nav class="mainnav" id="mainNav"></nav>
+      <div class="sidebar-foot">
+        <div class="principle"><b>Core principle —</b> Capture at source. Transact once. Synchronise automatically. Analyse at every authorised level.</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="topbar">
+        <div class="crumb"><span id="crumbTrail">Home</span></div>
+        <span class="screen-id" id="screenIdTag">G-02</span>
+        <div class="spacer"></div>
+
+        <div class="pill" id="syncPill" onclick="toggleSync()"><span class="dot" id="syncDot"></span><span id="syncTxt">Synced · 09:41</span></div>
+
+        <div class="dropdown">
+          <button class="icon-btn" onclick="toggleDrop('notif')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C6259" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <span class="badge-count">4</span>
+          </button>
+          <div class="dropdown-panel" id="drop-notif">
+            <div class="dropdown-head">Notification Centre <span class="mono" style="font-weight:400;color:var(--ink-soft)">G-03</span></div>
+            <div class="notif-item"><span class="notif-dot" style="background:var(--terracotta)"></span><div><div><b>Expiry alert</b> — Jackfruit Papad 100g, Lot #JP-0312, 6 days to expiry</div><div class="t">Inventory · 12 min ago</div></div></div>
+            <div class="notif-item"><span class="notif-dot" style="background:var(--mustard)"></span><div><div><b>Reorder recommended</b> — Virgin Coconut Oil 500ml below safety stock</div><div class="t">Inventory · 40 min ago</div></div></div>
+            <div class="notif-item"><span class="notif-dot" style="background:var(--teal)"></span><div><div><b>PO awaiting confirmation</b> — IM-PO-2216 sent to Anugraha SHE-MART</div><div class="t">Inter-MART · 1 hr ago</div></div></div>
+            <div class="notif-item"><span class="notif-dot" style="background:var(--green)"></span><div><div><b>Sync restored</b> — offline queue of 3 transactions posted</div><div class="t">System · 2 hr ago</div></div></div>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <div class="user-chip" onclick="toggleDrop('user')" style="cursor:pointer">
+            <div class="avatar">AV</div>
+            <div class="who"><b>Aniket Verma</b><span id="userRoleLbl">Marketing Thematic Anchor</span></div>
+          </div>
+          <div class="dropdown-panel" id="drop-user" style="width:220px;">
+            <div class="dropdown-head">Session</div>
+            <div style="padding:12px 14px;font-size:12px;color:var(--ink-soft);">Kudumbashree NRO · DAY-NRLM<br>Environment: UAT</div>
+            <div style="padding:0 14px 12px;"><button class="btn sm" style="width:100%" onclick="logout()">Sign out</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content" id="content"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="poModalBg">
+  <div class="modal">
+    <h3>Create Inter-MART Purchase Order</h3>
+    <div class="msub">IM-03 · Buyer: <span id="poBuyerMart">SHE-MART Kudumbam, Alappuzha</span></div>
+    <div id="poBody"></div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('poModalBg')">Cancel</button>
+      <button class="btn primary" onclick="submitPO()">Submit PO</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   DATA MODEL — mirrors BRD field definitions (Section 5, 6)
+   ============================================================ */
+const SKUS = [
+  {sku:'SM-1001', name:'Banana Chips 200g', brand:'Kudumbashree', producer:'Chithira SHG', category:'Snacks', price:65, imprice:58, stock:142, ownership:'Producer Consignment', age:14, ageBand:'Normal', expiry:null},
+  {sku:'SM-1002', name:'Virgin Coconut Oil 500ml', brand:'Anugraha', producer:'Anugraha SHG', category:'Oils', price:340, imprice:305, stock:9, ownership:'Producer Consignment', age:61, ageBand:'Slow Moving', expiry:'2027-02-10'},
+  {sku:'SM-1003', name:'Jackfruit Papad 100g', brand:'Souparnika', producer:'Souparnika SHG', category:'Snacks', price:48, imprice:42, stock:36, ownership:'Producer Consignment', age:79, ageBand:'Critical', expiry:'2026-08-31'},
+  {sku:'SM-1004', name:'Turmeric Powder 250g', brand:'Sthreeshakti', producer:'Sthreeshakti SHG', category:'Spices', price:90, imprice:80, stock:58, ownership:'Producer Consignment', age:22, ageBand:'Normal', expiry:'2027-11-01'},
+  {sku:'SM-1005', name:'Bamboo Craft Basket', brand:'Vanashree', producer:'Vanashree SHG', category:'Handicraft', price:410, imprice:360, stock:14, ownership:'Producer Consignment', age:150, ageBand:'Dead / Very Slow', expiry:null},
+  {sku:'SM-1006', name:'Palm Jaggery 500g', brand:'Karshaka', producer:'Karshaka SHG', category:'Staples', price:120, imprice:104, stock:71, ownership:'Mart Owned – Inter-MART Purchase', age:8, ageBand:'Normal', expiry:'2027-06-15'},
+  {sku:'SM-1007', name:'Ragi Flour 500g', brand:'Sthreeshakti', producer:'Sthreeshakti SHG', category:'Staples', price:75, imprice:64, stock:5, ownership:'Producer Consignment', age:3, ageBand:'Normal', expiry:'2027-01-20'},
+  {sku:'SM-1008', name:'Areca Leaf Plates (pack of 25)', brand:'Vanashree', producer:'Vanashree SHG', category:'Handicraft', price:180, imprice:150, stock:47, ownership:'Producer Consignment', age:35, ageBand:'Normal', expiry:null},
+];
+
+const SELLERS = [
+  {mart:'SHE-MART Sthreeshakti, Wayanad', state:'Kerala', qty:120, price:308, delivery:22, distance:'46 km', age:'Normal', sync:'2 min ago'},
+  {mart:'SHE-MART Anugraha, Palakkad', state:'Kerala', qty:65, price:298, delivery:35, distance:'88 km', age:'Slow Moving', sync:'11 min ago'},
+  {mart:'SHE-MART Karshaka, Kollam', state:'Kerala', qty:200, price:312, delivery:18, distance:'52 km', age:'Normal', sync:'6 min ago'},
+  {mart:'SHE-MART Souparnika, Idukki', state:'Kerala', qty:40, price:290, delivery:40, distance:'110 km', age:'Critical', sync:'1 hr ago'},
+];
+
+const MART_RANKING = [
+  {mart:'SHE-MART Kudumbam, Alappuzha', district:'Alappuzha', sales:412500, txn:1180, turnover:'4.2x', ageing:'Normal'},
+  {mart:'SHE-MART Sthreeshakti, Wayanad', district:'Wayanad', sales:388200, txn:1042, turnover:'3.8x', ageing:'Normal'},
+  {mart:'SHE-MART Karshaka, Kollam', district:'Kollam', sales:356900, txn:960, turnover:'3.1x', ageing:'Slow Moving'},
+  {mart:'SHE-MART Anugraha, Palakkad', district:'Palakkad', sales:298700, txn:822, turnover:'2.6x', ageing:'Critical'},
+  {mart:'SHE-MART Souparnika, Idukki', district:'Idukki', sales:241300, txn:701, turnover:'2.2x', ageing:'Normal'},
+];
+
+const STATE_FLOW = [
+  {from:'Kerala', to:'Tamil Nadu', value:186000, orders:24, top:'Virgin Coconut Oil'},
+  {from:'Assam', to:'West Bengal', value:142500, orders:19, top:'Bamboo Craft'},
+  {from:'Rajasthan', to:'Delhi', value:229800, orders:31, top:'Handloom Textiles'},
+  {from:'Kerala', to:'Karnataka', value:98700, orders:14, top:'Banana Chips'},
+  {from:'Odisha', to:'Jharkhand', value:76400, orders:9, top:'Palm Jaggery'},
+];
+
+let state = {
+  role: 'mart',
+  screen: 'home',
+  cart: [],
+  discountAllowed: false,
+  paymentMode: 'cash',
+  saleComplete: null,
+  todaySales: 18420,
+  todayTxn: 27,
+  sync: 'synced',
+  selectedSellers: [],
+  poSku: null,
+};
+
+/* ============================================================
+   NAV CONFIG (per BRD Section 3 — Roles, Governance and Data Scope)
+   ============================================================ */
+const NAV = {
+  mart: [
+    {id:'home', label:'Home', tag:'G-02', icon:'home'},
+    {id:'pos', label:'POS Billing', tag:'P-01', icon:'cart'},
+    {id:'inventory', label:'Inventory', tag:'I-02', icon:'box'},
+    {id:'intermart', label:'Inter-MART', tag:'IM-01', icon:'swap'},
+    {id:'finance', label:'Producer Entitlement', tag:'F-01', icon:'coin'},
+    {id:'reports', label:'Reports', tag:'D-03', icon:'doc'},
+  ],
+  state: [
+    {id:'statedash', label:'State Dashboard', tag:'D-01', icon:'grid'},
+    {id:'inventory', label:'Inventory (read-only)', tag:'I-02', icon:'box'},
+    {id:'reports', label:'Reports', tag:'D-03', icon:'doc'},
+  ],
+  national: [
+    {id:'nationaldash', label:'National Dashboard', tag:'D-02', icon:'globe'},
+    {id:'reports', label:'Reports', tag:'D-03', icon:'doc'},
+  ],
+};
+const ROLE_LABEL = {mart:'SHE-MART Kudumbam, Alappuzha', state:'Kerala SRLM', national:'National / NRLM'};
+const ROLE_SCOPE_LBL = {mart:'SHE-MART WORKSPACE', state:'STATE MONITORING SCOPE', national:'NATIONAL INTELLIGENCE SCOPE'};
+
+const ICONS = {
+  home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1v-9"/>',
+  cart:'<circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2 3h2l2.6 12.5a2 2 0 002 1.5h8.8a2 2 0 002-1.6L21 7H6"/>',
+  box:'<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
+  swap:'<path d="M7 3l4 4-4 4"/><path d="M3 7h8"/><path d="M17 21l-4-4 4-4"/><path d="M21 17h-8"/>',
+  coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M9 9.5c0-1.4 1.3-2.5 3-2.5s3 1 3 2.2c0 2.7-6 1.3-6 4 0 1.4 1.3 2.5 3 2.5s3-1.1 3-2.5"/>',
+  doc:'<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/>',
+  grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 010 18"/><path d="M12 3a15 15 0 000 18"/>',
+};
+function svgIcon(name){return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;}
+
+/* ============================================================
+   LOGIN / SESSION
+   ============================================================ */
+document.getElementById('rolePick').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  [...document.querySelectorAll('#rolePick button')].forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  state.role = b.dataset.role;
+});
+function doLogin(){
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app').style.display='block';
+  document.getElementById('userRoleLbl').textContent =
+    state.role==='mart' ? 'Marketing Thematic Anchor · SHE-MART view' :
+    state.role==='state' ? 'Marketing Thematic Anchor · State view' :
+    'Marketing Thematic Anchor · National view';
+  document.getElementById('navScope').textContent = ROLE_SCOPE_LBL[state.role];
+  buildNav();
+  goScreen(state.role==='mart'?'home': state.role==='state'?'statedash':'nationaldash');
+  showToast('Signed in — scope loaded: ' + ROLE_LABEL[state.role]);
+}
+function logout(){
+  document.getElementById('app').style.display='none';
+  document.getElementById('login-screen').style.display='flex';
+}
+
+function buildNav(){
+  const items = NAV[state.role];
+  document.getElementById('mainNav').innerHTML = items.map(it=>`
+    <button class="nav-item" data-screen="${it.id}" onclick="goScreen('${it.id}')">
+      ${svgIcon(it.icon)}<span>${it.label}</span><span class="id-tag">${it.tag}</span>
+    </button>`).join('');
+}
+
+function goScreen(id){
+  state.screen = id;
+  [...document.querySelectorAll('.nav-item')].forEach(b=>b.classList.toggle('active', b.dataset.screen===id));
+  const map = {
+    home:{crumb:'Home', tag:'G-02', fn:renderHome},
+    pos:{crumb:'POS · Billing', tag:'P-01', fn:renderPOS},
+    inventory:{crumb:'Inventory · Register', tag:'I-02', fn:renderInventory},
+    intermart:{crumb:'Inter-MART · Marketplace', tag:'IM-01', fn:renderInterMart},
+    finance:{crumb:'Finance · Producer Entitlement', tag:'F-01', fn:renderFinance},
+    reports:{crumb:'Reports & Export Centre', tag:'D-03', fn:renderReports},
+    statedash:{crumb:'Dashboard · State / SRLM', tag:'D-01', fn:renderStateDash},
+    nationaldash:{crumb:'Dashboard · National / NRLM', tag:'D-02', fn:renderNationalDash},
+  };
+  const m = map[id] || map.home;
+  document.getElementById('crumbTrail').innerHTML = `<b>${m.crumb}</b>`;
+  document.getElementById('screenIdTag').textContent = m.tag;
+  closeAllDrops();
+  m.fn();
+}
+
+/* ============================================================
+   UI HELPERS
+   ============================================================ */
+function toggleDrop(name){
+  const el = document.getElementById('drop-'+name);
+  const isOpen = el.classList.contains('open');
+  closeAllDrops();
+  if(!isOpen) el.classList.add('open');
+}
+function closeAllDrops(){ [...document.querySelectorAll('.dropdown-panel')].forEach(d=>d.classList.remove('open')); }
+document.addEventListener('click', e=>{
+  if(!e.target.closest('.dropdown')) closeAllDrops();
+});
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+function toggleSync(){
+  state.sync = state.sync==='synced' ? 'error' : 'synced';
+  const dot = document.getElementById('syncDot'), txt = document.getElementById('syncTxt');
+  if(state.sync==='synced'){ dot.className='dot'; txt.textContent='Synced · '+nowTime(); showToast('All transactions synchronised.'); }
+  else { dot.className='dot err'; txt.textContent='Offline · 2 pending'; showToast('Offline mode — transactions will queue and sync automatically (G-04).'); }
+}
+function nowTime(){ const d=new Date(); return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0'); }
+function inr(n){ return '₹'+Number(n).toLocaleString('en-IN'); }
+
+/* ============================================================
+   SCREEN: G-02 HOME / ACTION DASHBOARD
+   ============================================================ */
+function renderHome(){
+  const expiryCount = SKUS.filter(s=>s.ageBand==='Critical').length;
+  const lowStock = SKUS.filter(s=>s.stock<15).length;
+  document.getElementById('content').innerHTML = `
+    <div class="page-head">
+      <div><h1>Good morning, Aniket</h1><div class="sub">SHE-MART Kudumbam, Alappuzha · Kerala · ${new Date().toDateString()}</div></div>
+      <button class="btn primary" onclick="goScreen('pos')">${svgIcon('cart')} &nbsp;Open POS</button>
+    </div>
+
+    <div class="flowline">
+      <div class="flow-step"><span class="fdot"></span>Capture at source</div><div class="flow-arm"></div>
+      <div class="flow-step"><span class="fdot"></span>Transact once</div><div class="flow-arm"></div>
+      <div class="flow-step"><span class="fdot"></span>Synchronise automatically</div><div class="flow-arm"></div>
+      <div class="flow-step"><b>Analyse at every level</b></div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="lbl">Today's Sales</div><div class="val">${inr(state.todaySales)}</div><div class="delta">▲ 6.2% vs yesterday</div></div>
+      <div class="kpi"><div class="lbl">Transactions</div><div class="val mono">${state.todayTxn}</div><div class="delta">POS + B2B/B2G</div></div>
+      <div class="kpi"><div class="lbl">Available Stock Value</div><div class="val">${inr(SKUS.reduce((a,s)=>a+s.stock*s.imprice,0))}</div><div class="delta">${SKUS.length} active SKUs</div></div>
+      <div class="kpi alert"><div class="lbl">Low Stock SKUs</div><div class="val">${lowStock}</div><div class="delta down">Below safety stock</div></div>
+      <div class="kpi alert"><div class="lbl">Expiry Alerts</div><div class="val">${expiryCount}</div><div class="delta down">Critical shelf-life</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>Action Queue</h3><span class="sub">Drill-through from KPI cards · click a row to open the source screen</span></div>
+      <table>
+        <thead><tr><th>Issue</th><th>SKU / Order</th><th>Priority</th><th>Age</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr onclick="goScreen('inventory')" style="cursor:pointer">
+            <td>Critical shelf-life</td><td>SM-1003 · Jackfruit Papad 100g</td><td><span class="tag red">Critical</span></td><td>6 days to expiry</td><td>Open Expiry &amp; Ageing (I-04)</td>
+          </tr>
+          <tr onclick="goScreen('inventory')" style="cursor:pointer">
+            <td>Reorder recommended</td><td>SM-1002 · Virgin Coconut Oil 500ml</td><td><span class="tag amber">High</span></td><td>9 units left</td><td>Open Reorder Recommendation (I-05)</td>
+          </tr>
+          <tr onclick="goScreen('intermart')" style="cursor:pointer">
+            <td>Inter-MART order pending</td><td>IM-PO-2216 · Anugraha SHE-MART</td><td><span class="tag blue">Normal</span></td><td>1 hr</td><td>Open Buyer Order Tracking (IM-04)</td>
+          </tr>
+          <tr>
+            <td>Sync queue</td><td>Terminal-02</td><td><span class="tag green">Resolved</span></td><td>Just now</td><td>3 offline transactions posted</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>Top &amp; Slow-Moving SKUs</h3><span class="sub">By sales velocity, last 30 days</span></div>
+      <table>
+        <thead><tr><th>SKU</th><th>Producer / SHG</th><th>Category</th><th class="num">Stock</th><th>Ageing</th></tr></thead>
+        <tbody>
+          ${SKUS.map(s=>`<tr><td><b>${s.name}</b></td><td>${s.producer}</td><td>${s.category}</td><td class="num mono">${s.stock}</td><td>${ageTag(s.ageBand)}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+function ageTag(band){
+  const map = {'Normal':'green','Slow Moving':'amber','Critical':'red','Dead / Very Slow':'grey'};
+  return `<span class="tag ${map[band]||'grey'}">${band}</span>`;
+}
+
+/* ============================================================
+   SCREEN: P-01 / P-02 / P-03 POS
+   ============================================================ */
+function renderPOS(){
+  if(state.saleComplete){ renderInvoice(); return; }
+  document.getElementById('content').innerHTML = `
+    <div class="page-head">
+      <div><h1>POS Billing</h1><div class="sub">Sale Type: Retail · Same live inventory as Inter-MART ERP</div></div>
+      <span class="tag teal">Terminal-01 · ${state.sync==='synced'?'Online':'Offline — queued'}</span>
+    </div>
+    <div class="pos-grid">
+      <div>
+        <div class="card">
+          <div class="card-head"><h3>Search / Scan SKU</h3><span class="sub">Only saleable stock is shown</span></div>
+          <input type="search" placeholder="Search product, brand or barcode…" style="width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:7px;margin-bottom:14px;font-family:inherit;" oninput="filterSku(this.value)">
+          <div class="sku-grid" id="skuGrid"></div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-head"><h3>Cart</h3><span class="sub" id="cartCount">0 items</span></div>
+          <div id="cartList"></div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-head"><h3>Bill Summary</h3></div>
+          <div id="summaryBox"></div>
+          <button class="btn primary" style="width:100%;margin-top:10px" onclick="proceedPayment()">Proceed to Payment</button>
+          <button class="btn" style="width:100%;margin-top:8px" onclick="clearCart()">Cancel Sale</button>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Customer <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></h3></div>
+          <div class="field"><input placeholder="Customer name"></div>
+          <div class="field"><input placeholder="Mobile number"></div>
+        </div>
+      </div>
+    </div>
+  `;
+  renderSkuGrid(SKUS);
+  renderCart();
+}
+function renderSkuGrid(list){
+  document.getElementById('skuGrid').innerHTML = list.map(s=>`
+    <div class="sku-card" onclick="addToCart('${s.sku}')">
+      <div class="nm">${s.name}</div>
+      <div class="meta">${s.producer} · Stock: ${s.stock}</div>
+      <div class="pr">${inr(s.price)}</div>
+    </div>`).join('') || `<div class="empty">No matching SKU found.</div>`;
+}
+function filterSku(q){
+  q = q.toLowerCase();
+  renderSkuGrid(SKUS.filter(s=>s.name.toLowerCase().includes(q)||s.brand.toLowerCase().includes(q)));
+}
+function addToCart(sku){
+  const p = SKUS.find(s=>s.sku===sku);
+  if(p.stock<=0){ showToast('Only 0 units available — line blocked.'); return; }
+  const line = state.cart.find(c=>c.sku===sku);
+  if(line){
+    if(line.qty+1 > p.stock){ showToast(`Only ${p.stock} units are available.`); return; }
+    line.qty++;
+  } else state.cart.push({sku:p.sku, name:p.name, price:p.price, qty:1, maxStock:p.stock});
+  renderCart();
+}
+function changeQty(sku, d){
+  const line = state.cart.find(c=>c.sku===sku);
+  const newQty = line.qty + d;
+  if(newQty<=0){ state.cart = state.cart.filter(c=>c.sku!==sku); }
+  else if(newQty>line.maxStock){ showToast(`Only ${line.maxStock} units are available.`); return; }
+  else line.qty = newQty;
+  renderCart();
+}
+function removeLine(sku){ state.cart = state.cart.filter(c=>c.sku!==sku); renderCart(); }
+function clearCart(){ state.cart=[]; renderCart(); }
+function renderCart(){
+  const list = document.getElementById('cartList');
+  if(!list) return;
+  document.getElementById('cartCount').textContent = state.cart.reduce((a,c)=>a+c.qty,0)+' items';
+  list.innerHTML = state.cart.length ? state.cart.map(c=>`
+    <div class="cart-row">
+      <div class="ci"><b>${c.name}</b><small>${inr(c.price)} / unit</small></div>
+      <div class="qtybox">
+        <button onclick="changeQty('${c.sku}',-1)">–</button><span>${c.qty}</span><button onclick="changeQty('${c.sku}',1)">+</button>
+      </div>
+      <div class="lt">${inr(c.price*c.qty)}</div>
+      <button class="rm" onclick="removeLine('${c.sku}')">×</button>
+    </div>`).join('') : `<div class="empty">${svgIcon('cart')}<br>Cart is empty — search or tap a SKU to add.</div>`;
+  const sub = state.cart.reduce((a,c)=>a+c.price*c.qty,0);
+  document.getElementById('summaryBox').innerHTML = `
+    <div class="sum-line"><span>Subtotal</span><span class="mono">${inr(sub)}</span></div>
+    <div class="sum-line"><span>Discount</span><span class="mono">₹0</span></div>
+    <div class="sum-line"><span>Tax (config. pending)</span><span class="mono">—</span></div>
+    <div class="sum-line total"><span>Grand Total</span><span class="mono">${inr(sub)}</span></div>`;
+}
+function proceedPayment(){
+  if(state.cart.length===0){ showToast('Add at least one item before payment.'); return; }
+  const total = state.cart.reduce((a,c)=>a+c.price*c.qty,0);
+  document.getElementById('content').innerHTML = `
+    <div class="page-head"><div><h1>Payment Confirmation</h1><div class="sub">P-02 · Amount payable must equal final bill total</div></div></div>
+    <div style="max-width:440px;margin:0 auto;">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:6px;">Amount Payable</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:34px;font-weight:600;color:var(--forest-dk);margin-bottom:16px;">${inr(total)}</div>
+        <div class="payment-methods">
+          <button class="paymethod active" id="pm-cash" onclick="setPayMethod('cash')">Cash</button>
+          <button class="paymethod" id="pm-upi" onclick="setPayMethod('upi')">UPI</button>
+          <button class="paymethod" id="pm-card" onclick="setPayMethod('card')">Card</button>
+        </div>
+        <div id="payDetail" style="margin-bottom:14px;"></div>
+        <button class="btn primary" style="width:100%" onclick="completeSale(${total})">Complete Sale</button>
+        <button class="btn" style="width:100%;margin-top:8px" onclick="renderPOS()">Back to Cart</button>
+      </div>
+    </div>
+  `;
+  setPayMethod('cash');
+}
+function setPayMethod(m){
+  state.paymentMode = m;
+  ['cash','upi','card'].forEach(x=>document.getElementById('pm-'+x)?.classList.toggle('active', x===m));
+  const d = document.getElementById('payDetail');
+  if(!d) return;
+  d.innerHTML = m==='cash' ? `<div class="field"><label>Cash Received</label><input type="number" placeholder="Enter amount"></div>`
+    : `<div style="font-size:12.5px;color:var(--ink-soft);padding:8px;background:var(--offwhite);border-radius:7px;">Awaiting confirmation from ${m.toUpperCase()} provider…</div>`;
+}
+function completeSale(total){
+  // deduct stock exactly once
+  state.cart.forEach(c=>{ const p = SKUS.find(s=>s.sku===c.sku); p.stock -= c.qty; });
+  state.todaySales += total; state.todayTxn += 1;
+  state.saleComplete = {
+    invoice: 'INV-'+Math.floor(100000+Math.random()*899999),
+    items: [...state.cart], total, mode: state.paymentMode, time: new Date().toLocaleString('en-IN')
+  };
+  state.cart = [];
+  showToast('Sale completed — stock updated, entitlement generated.');
+  renderPOS();
+}
+function renderInvoice(){
+  const s = state.saleComplete;
+  document.getElementById('content').innerHTML = `
+    <div class="page-head"><div><h1>Invoice / Receipt</h1><div class="sub">P-03 · Reprint never creates a new transaction</div></div></div>
+    <div style="max-width:460px;margin:0 auto;">
+      <div class="invoice-box">
+        <div class="ihead">
+          <div style="font-family:'Fraunces',serif;font-size:17px;color:var(--forest-dk);">SHE-MART Kudumbam, Alappuzha</div>
+          <div class="num">${s.invoice} · ${s.time}</div>
+        </div>
+        <table><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Amount</th></tr></thead>
+        <tbody>${s.items.map(i=>`<tr><td>${i.name}</td><td class="num mono">${i.qty}</td><td class="num mono">${inr(i.price*i.qty)}</td></tr>`).join('')}</tbody></table>
+        <div class="sum-line total"><span>Total Paid (${s.mode.toUpperCase()})</span><span class="mono">${inr(s.total)}</span></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:14px;">
+        <button class="btn" style="flex:1" onclick="window.print()">Print</button>
+        <button class="btn primary" style="flex:1" onclick="newSale()">New Sale</button>
+      </div>
+    </div>
+  `;
+}
+function newSale(){ state.saleComplete = null; renderPOS(); }
+
+/* ============================================================
+   SCREEN: I-02 INVENTORY REGISTER
+   ============================================================ */
+function renderInventory(){
+  document.getElementById('content').innerHTML = `
+    <div class="page-head">
+      <div><h1>Inventory Register</h1><div class="sub">Live stock is transaction-driven · direct quantity edits are not a normal action</div></div>
+      ${state.role==='mart' ? '<button class="btn primary" onclick="showToast(\'Opens I-01 Inventory Entry\')">+ Inventory Entry</button>' : ''}
+    </div>
+    <div class="kpi-row n4">
+      <div class="kpi"><div class="lbl">Total SKUs</div><div class="val mono">${SKUS.length}</div></div>
+      <div class="kpi"><div class="lbl">Saleable Qty</div><div class="val mono">${SKUS.reduce((a,s)=>a+s.stock,0)}</div></div>
+      <div class="kpi"><div class="lbl">Stock Value</div><div class="val">${inr(SKUS.reduce((a,s)=>a+s.stock*s.imprice,0))}</div></div>
+      <div class="kpi alert"><div class="lbl">Critical / Expiring</div><div class="val">${SKUS.filter(s=>s.ageBand==='Critical').length}</div></div>
+    </div>
+    <div class="filter-bar">
+      <input type="search" placeholder="Search SKU, product or brand…" oninput="filterInv(this.value)">
+      <select id="ageFilter" onchange="filterInv(document.querySelector('.filter-bar input').value)">
+        <option value="">All ageing bands</option>
+        <option>Normal</option><option>Slow Moving</option><option>Critical</option><option>Dead / Very Slow</option>
+      </select>
+      <button class="btn sm">Export</button>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table>
+        <thead><tr><th>SKU / Product</th><th>Producer / SHG</th><th>Ownership</th><th class="num">Saleable</th><th>Days in Inventory</th><th>Ageing</th><th>Expiry</th><th class="num">Current Price</th></tr></thead>
+        <tbody id="invBody"></tbody>
+      </table>
+    </div>
+  `;
+  fillInvBody(SKUS);
+}
+function fillInvBody(list){
+  document.getElementById('invBody').innerHTML = list.map(s=>`
+    <tr>
+      <td><b>${s.name}</b><br><span class="mono" style="font-size:10.5px;color:var(--ink-soft)">${s.sku}</span></td>
+      <td>${s.producer}</td>
+      <td><span class="tag ${s.ownership.includes('Inter-MART')?'blue':'teal'}">${s.ownership}</span></td>
+      <td class="num mono">${s.stock}</td>
+      <td>${s.age} days</td>
+      <td>${ageTag(s.ageBand)}</td>
+      <td>${s.expiry ? s.expiry : '<span style="color:var(--ink-soft)">N/A</span>'}</td>
+      <td class="num mono">${inr(s.price)}</td>
+    </tr>`).join('') || `<tr><td colspan="8"><div class="empty">No SKUs match the current filter.</div></td></tr>`;
+}
+function filterInv(q){
+  q=(q||'').toLowerCase();
+  const band = document.getElementById('ageFilter').value;
+  fillInvBody(SKUS.filter(s=> (s.name.toLowerCase().includes(q)||s.sku.toLowerCase().includes(q)) && (!band||s.ageBand===band)));
+}
+
+/* ============================================================
+   SCREEN: IM-01 / IM-02 / IM-03 INTER-MART
+   ============================================================ */
+function renderInterMart(){
+  state.selectedSellers = [];
+  document.getElementById('content').innerHTML = `
+    <div class="page-head"><div><h1>Inter-MART Marketplace</h1><div class="sub">Buyer chooses seller manually · recommendation is advisory only (IM-01 / IM-02)</div></div></div>
+    <div class="filter-bar">
+      <input type="search" value="Virgin Coconut Oil 500ml" style="flex:1;min-width:220px;">
+      <input type="number" placeholder="Required qty" value="60" style="width:130px;">
+      <button class="btn sm primary">Search Network</button>
+    </div>
+    <div class="tabs">
+      <button class="tab active">Search Results</button>
+      <button class="tab">Buyer Order Tracking (IM-04)</button>
+      <button class="tab">Seller Inbox (IM-05)</button>
+    </div>
+    <div id="sellerList"></div>
+    <div id="compareBox"></div>
+  `;
+  document.getElementById('sellerList').innerHTML = SELLERS.map((s,i)=>`
+    <div class="seller-card">
+      <input type="checkbox" onchange="toggleSeller(${i}, this.checked)">
+      <div class="sinfo">
+        <div class="sn">${s.mart}</div>
+        <div class="sm">${s.state} · ${s.distance} · last sync ${s.sync} · ageing: ${ageTag(s.age)}</div>
+      </div>
+      <div class="stats">
+        <div><div class="l">Published Qty</div><div class="v">${s.qty}</div></div>
+        <div><div class="l">Price / unit</div><div class="v">${inr(s.price)}</div></div>
+        <div><div class="l">Delivery</div><div class="v">${inr(s.delivery)}</div></div>
+        <div><div class="l">Landed Cost</div><div class="v">${inr(s.price+s.delivery)}</div></div>
+      </div>
+      <button class="btn sm" onclick="openPO(${i})">Select Seller</button>
+    </div>`).join('');
+}
+function toggleSeller(i, checked){
+  if(checked) state.selectedSellers.push(i); else state.selectedSellers = state.selectedSellers.filter(x=>x!==i);
+  const box = document.getElementById('compareBox');
+  if(state.selectedSellers.length<2){ box.innerHTML=''; return; }
+  const rows = state.selectedSellers.map(idx=>SELLERS[idx]);
+  const best = rows.reduce((a,b)=> (a.price+a.delivery) < (b.price+b.delivery) ? a : b);
+  box.innerHTML = `
+    <div class="card">
+      <div class="card-head"><h3>Seller Comparison</h3><span class="sub">IM-02 · advisory only, buyer decides</span></div>
+      <table>
+        <thead><tr><th>Seller</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Delivery</th><th class="num">Landed Cost</th><th>Ageing</th></tr></thead>
+        <tbody>${rows.map(s=>`<tr style="${s===best?'background:#F0F7F0':''}"><td>${s.mart}${s===best?' <span class="tag green">Recommended</span>':''}</td><td class="num mono">${s.qty}</td><td class="num mono">${inr(s.price)}</td><td class="num mono">${inr(s.delivery)}</td><td class="num mono">${inr(s.price+s.delivery)}</td><td>${ageTag(s.age)}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>`;
+}
+function openPO(i){
+  const s = SELLERS[i];
+  document.getElementById('poBody').innerHTML = `
+    <div class="field"><label>Seller SHE-MART</label><input value="${s.mart}" disabled></div>
+    <div class="field"><label>SKU</label><input value="Virgin Coconut Oil 500ml (SM-1002)" disabled></div>
+    <div class="field"><label>Requested Quantity</label><input type="number" id="poQty" value="60"></div>
+    <div class="field"><label>Inter-MART Price / unit</label><input value="${inr(s.price)}" disabled></div>
+    <div class="field"><label>Payment Term</label>
+      <select><option>Advance</option><option>On delivery</option><option>Credit period</option></select>
+    </div>
+  `;
+  openModal('poModalBg');
+}
+function submitPO(){
+  closeModal('poModalBg');
+  showToast('PO submitted — status: Pending Seller Confirmation (IM-03 → IM-05).');
+}
+
+/* ============================================================
+   SCREEN: F-01 PRODUCER ENTITLEMENT (simplified)
+   ============================================================ */
+function renderFinance(){
+  document.getElementById('content').innerHTML = `
+    <div class="page-head"><div><h1>Producer Entitlement Register</h1><div class="sub">F-01 · generated only from a completed sale event</div></div></div>
+    <div class="kpi-row n4">
+      <div class="kpi"><div class="lbl">Entitlement Generated</div><div class="val">${inr(214600)}</div></div>
+      <div class="kpi"><div class="lbl">Paid</div><div class="val">${inr(178200)}</div></div>
+      <div class="kpi gold"><div class="lbl">Pending</div><div class="val">${inr(36400)}</div></div>
+      <div class="kpi"><div class="lbl">Producers</div><div class="val mono">${SKUS.length}</div></div>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table>
+        <thead><tr><th>Producer / SHG</th><th>SKU</th><th class="num">Sold Qty</th><th class="num">Frozen Rate</th><th class="num">Entitlement</th><th>Status</th></tr></thead>
+        <tbody>
+        ${SKUS.map(s=>{
+          const sold = Math.max(4, Math.floor((200-s.stock)*.3));
+          const ent = sold*s.imprice*0.62;
+          const status = ent>3500?'Pending':'Paid';
+          return `<tr><td>${s.producer}</td><td>${s.name}</td><td class="num mono">${sold}</td><td class="num mono">${inr(s.imprice*0.62)}</td><td class="num mono">${inr(ent.toFixed(0))}</td><td><span class="tag ${status==='Paid'?'green':'amber'}">${status}</span></td></tr>`;
+        }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* ============================================================
+   SCREEN: D-03 REPORTS
+   ============================================================ */
+function renderReports(){
+  document.getElementById('content').innerHTML = `
+    <div class="page-head"><div><h1>Reports &amp; Export Centre</h1><div class="sub">D-03 · generated from live data, no duplicate manual registers</div></div></div>
+    <div class="card">
+      <div class="card-head"><h3>Report Catalogue</h3></div>
+      <table>
+        <thead><tr><th>Report</th><th>Primary Audience</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Daily Sales</td><td>SHE-MART / State</td><td><button class="btn sm">Generate</button></td></tr>
+          <tr><td>Inventory Position</td><td>SHE-MART / State / National</td><td><button class="btn sm">Generate</button></td></tr>
+          <tr><td>Expiry &amp; Ageing</td><td>SHE-MART / State</td><td><button class="btn sm">Generate</button></td></tr>
+          <tr><td>Producer Entitlement</td><td>SHE-MART / State / National</td><td><button class="btn sm">Generate</button></td></tr>
+          <tr><td>Inter-MART Network Intelligence</td><td>National</td><td><button class="btn sm">Generate</button></td></tr>
+          <tr><td>Sync Health</td><td>SHE-MART / State / Admin</td><td><button class="btn sm">Generate</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* ============================================================
+   SCREEN: D-01 STATE DASHBOARD
+   ============================================================ */
+function renderStateDash(){
+  document.getElementById('content').innerHTML = `
+    <div class="page-head"><div><h1>Kerala — State / SRLM Dashboard</h1><div class="sub">Monitoring &amp; analysis view · no routine editing of Mart transactions</div></div>
+      <span class="pill"><span class="dot"></span>Data as of ${nowTime()} · 41 / 43 Marts synced</span></div>
+    <div class="filter-bar">
+      <select><option>All Districts</option><option>Alappuzha</option><option>Wayanad</option><option>Kollam</option></select>
+      <select><option>All Categories</option><option>Snacks</option><option>Oils</option><option>Handicraft</option></select>
+      <input type="date"><button class="btn sm">Export</button>
+    </div>
+    <div class="kpi-row n6">
+      <div class="kpi"><div class="lbl">Total Sales</div><div class="val">${inr(1697600)}</div></div>
+      <div class="kpi"><div class="lbl">Active Marts</div><div class="val mono">43</div></div>
+      <div class="kpi"><div class="lbl">Transactions</div><div class="val mono">5,705</div></div>
+      <div class="kpi"><div class="lbl">Inventory Value</div><div class="val">${inr(3812400)}</div></div>
+      <div class="kpi alert"><div class="lbl">Critical Alerts</div><div class="val">11</div></div>
+      <div class="kpi"><div class="lbl">Inter-MART Trade</div><div class="val">${inr(482100)}</div></div>
+    </div>
+    <div class="tabs">
+      <button class="tab active">Performance</button><button class="tab">Action</button><button class="tab">Inventory</button><button class="tab">Inter-MART</button>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div style="padding:16px 18px 4px;"><h3 style="margin:0 0 2px;font-size:14.5px;">Mart Ranking — by Sales</h3><span class="sub">Drill down: State → District → SHE-MART → SKU</span></div>
+      <table>
+        <thead><tr><th>SHE-MART</th><th>District</th><th class="num">Sales (MTD)</th><th class="num">Transactions</th><th>Turnover</th><th>Ageing Status</th></tr></thead>
+        <tbody>${MART_RANKING.map(m=>`<tr><td><b>${m.mart}</b></td><td>${m.district}</td><td class="num mono">${inr(m.sales)}</td><td class="num mono">${m.txn}</td><td class="mono">${m.turnover}</td><td>${ageTag(m.ageing)}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* ============================================================
+   SCREEN: D-02 NATIONAL DASHBOARD
+   ============================================================ */
+function renderNationalDash(){
+  document.getElementById('content').innerHTML = `
+    <div class="page-head"><div><h1>India — National / NRLM Dashboard</h1><div class="sub">Highest analytical visibility · not a transaction-editing layer</div></div>
+      <span class="pill"><span class="dot"></span>Coverage: 27 States/UTs · 8,412 SHE-MARTs</span></div>
+    <div class="filter-bar">
+      <select><option>All States</option><option>Kerala</option><option>Assam</option><option>Rajasthan</option><option>Odisha</option></select>
+      <select><option>All Channels</option><option>Retail</option><option>B2B/B2G</option><option>Inter-MART</option></select>
+      <button class="btn sm">Export</button>
+    </div>
+    <div class="kpi-row n6">
+      <div class="kpi"><div class="lbl">National Sales</div><div class="val">₹41.2 Cr</div></div>
+      <div class="kpi"><div class="lbl">Active SHE-MARTs</div><div class="val mono">8,412</div></div>
+      <div class="kpi"><div class="lbl">Inventory Value</div><div class="val">₹96.8 Cr</div></div>
+      <div class="kpi"><div class="lbl">SKUs Live</div><div class="val mono">1.4L+</div></div>
+      <div class="kpi"><div class="lbl">SHG / Producer Reach</div><div class="val mono">62,300</div></div>
+      <div class="kpi"><div class="lbl">Inter-MART Trade</div><div class="val">₹3.6 Cr</div></div>
+    </div>
+    <div class="tabs">
+      <button class="tab active">Inter-MART Network</button><button class="tab">Retail Performance</button><button class="tab">Inventory Intelligence</button><button class="tab">Product &amp; SHG Reach</button>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div style="padding:16px 18px 4px;"><h3 style="margin:0 0 2px;font-size:14.5px;">State-to-State Trade Flow</h3><span class="sub">Origin seller State → buyer State · by value</span></div>
+      <table>
+        <thead><tr><th>Origin State</th><th>Destination State</th><th class="num">Trade Value</th><th class="num">Orders</th><th>Most-Traded SKU</th></tr></thead>
+        <tbody>${STATE_FLOW.map(f=>`<tr><td><b>${f.from}</b></td><td>→ ${f.to}</td><td class="num mono">${inr(f.value)}</td><td class="num mono">${f.orders}</td><td>${f.top}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Demand vs. Availability Gap</h3><span class="sub">Advisory insight — informs redistribution of ageing stock toward demand geographies</span></div>
+      <table>
+        <thead><tr><th>SKU</th><th>Demand Signal</th><th>Network Availability</th><th>Suggested Action</th></tr></thead>
+        <tbody>
+          <tr><td>Bamboo Craft Basket</td><td><span class="tag amber">High search, low local stock</span></td><td>Surplus in Assam, Meghalaya</td><td>Recommend Inter-MART redistribution</td></tr>
+          <tr><td>Virgin Coconut Oil 500ml</td><td><span class="tag red">Stockout risk — Kerala</span></td><td>Available in Karnataka</td><td>Flag to State for reorder / Inter-MART sourcing</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+</script>
+</body>
+</html>
